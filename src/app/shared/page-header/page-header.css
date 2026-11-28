@@ -4,18 +4,14 @@
 }
 
 .page-title {
+    height: 3em;
     color: #dbefdc;
     font-weight: bold;
     text-align: center;
-    line-height: 1.5em;
 }
 .page-subtitle {
-    /* line-height: 1.5em; */
-    text-align: center;
-}
-.page-subtitle span {
+    height: 2em;
     color: #f4faf4;
-    font-size: .75em;
     font-weight: bold;
 }
 

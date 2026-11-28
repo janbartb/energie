@@ -1,0 +1,128 @@
+<div style="overflow: hidden; border-radius: .25em;">
+    <div class="dialog-header">
+        <span>Maand gegevens</span>
+    </div>
+    <div class="dialog-content">
+        @if (dialogForm) {
+            <div>
+                <form [formGroup]="dialogForm">
+                    <div>
+                        <table class="tbl-normal">
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td class="label">Maand</td>
+                                <td>{{dialog.maand.id.maand.lang}} {{dialog.maand.id.jaar}}</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td class="label">Voorschot</td>
+                                <td>
+                                    <input type="number" style="width: 4em;" formControlName="voorschot" [ngClass]="{
+                                        'invalid': dialogForm.get('voorschot')?.invalid && dialogForm.get('voorschot')?.dirty, 
+                                        'valid': dialogForm.get('voorschot')?.valid && dialogForm.get('voorschot')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr><td colspan="4"><hr></td></tr>
+                            <tr>
+                                <td class="label">Stroom</td>
+                                <td class="label">vast</td>
+                                <td class="label">verbruik</td>
+                                <td>
+                                    <input type="number" style="width: 4em;" formControlName="strVstVerb" [ngClass]="{
+                                        'invalid': dialogForm.get('strVstVerb')?.invalid && dialogForm.get('strVstVerb')?.dirty, 
+                                        'valid': dialogForm.get('strVstVerb')?.valid && dialogForm.get('strVstVerb')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label"></td>
+                                <td class="label"></td>
+                                <td class="label">kosten</td>
+                                <td>
+                                    <input type="number" style="width: 5em;" formControlName="strVstKost" [ngClass]="{
+                                        'invalid': dialogForm.get('strVstKost')?.invalid && dialogForm.get('strVstKost')?.dirty, 
+                                        'valid': dialogForm.get('strVstKost')?.valid && dialogForm.get('strVstKost')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label"></td>
+                                <td class="label">variabel</td>
+                                <td class="label">verbruik</td>
+                                <td>
+                                    <input type="number" style="width: 4em;" formControlName="strVarVerb" [ngClass]="{
+                                        'invalid': dialogForm.get('strVarVerb')?.invalid && dialogForm.get('strVarVerb')?.dirty, 
+                                        'valid': dialogForm.get('strVarVerb')?.valid && dialogForm.get('strVarVerb')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label"></td>
+                                <td class="label"></td>
+                                <td class="label">kosten</td>
+                                <td>
+                                    <input type="number" style="width: 5em;" formControlName="strVarKost" [ngClass]="{
+                                        'invalid': dialogForm.get('strVarKost')?.invalid && dialogForm.get('strVarKost')?.dirty, 
+                                        'valid': dialogForm.get('strVarKost')?.valid && dialogForm.get('strVarKost')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr><td colspan="4"><hr></td></tr>
+                            <tr>
+                                <td class="label">Gas</td>
+                                <td class="label">vast</td>
+                                <td class="label">verbruik</td>
+                                <td>
+                                    <input type="number" style="width: 4em;" formControlName="gasVstVerb" [ngClass]="{
+                                        'invalid': dialogForm.get('gasVstVerb')?.invalid && dialogForm.get('gasVstVerb')?.dirty, 
+                                        'valid': dialogForm.get('gasVstVerb')?.valid && dialogForm.get('gasVstVerb')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label"></td>
+                                <td class="label"></td>
+                                <td class="label">kosten</td>
+                                <td>
+                                    <input type="number" style="width: 5em;" formControlName="gasVstKost" [ngClass]="{
+                                        'invalid': dialogForm.get('gasVstKost')?.invalid && dialogForm.get('gasVstKost')?.dirty, 
+                                        'valid': dialogForm.get('gasVstKost')?.valid && dialogForm.get('gasVstKost')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label"></td>
+                                <td class="label">variabel</td>
+                                <td class="label">verbruik</td>
+                                <td>
+                                    <input type="number" style="width: 4em;" formControlName="gasVarVerb" [ngClass]="{
+                                        'invalid': dialogForm.get('gasVarVerb')?.invalid && dialogForm.get('gasVarVerb')?.dirty, 
+                                        'valid': dialogForm.get('gasVarVerb')?.valid && dialogForm.get('gasVarVerb')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label"></td>
+                                <td class="label"></td>
+                                <td class="label">kosten</td>
+                                <td>
+                                    <input type="number" style="width: 5em;" formControlName="gasVarKost" [ngClass]="{
+                                        'invalid': dialogForm.get('gasVarKost')?.invalid && dialogForm.get('gasVarKost')?.dirty, 
+                                        'valid': dialogForm.get('gasVarKost')?.valid && dialogForm.get('gasVarKost')?.dirty
+                                    }">
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        }
+    </div>
+    <div class="dialog-footer flexbox flexright">
+        <app-button [button]="btnCancel" (btnClicked)="annuleerClicked()"></app-button>
+        <app-button [button]="btnSave" [disabled]="!dialogForm || !dialogForm.valid" (btnClicked)="opslaanClicked()"></app-button>
+    </div>
+</div>

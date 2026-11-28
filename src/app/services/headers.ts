@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
     providedIn: 'root',
 })
 export class Headers {
-    title: string = 'Driebanden -koppel- tournooi';
+    title: string = 'EVS - Energie Verbruik Systeem';
     subtitle: string = '';
     seizoen: string = '';
     datum: string = '';

@@ -1,22 +1,26 @@
-@if (header.subtitle != 'home') {
+@if (header.subtitle != 'Home') {
     <div class="page-header flexbox">
-        <div class="flex25perc flexbox">
-            <div style="padding-top: .2em;">
-                <img src="images/roothans-sm.png" alt="" style="cursor: pointer;" (click)="homeClicked()">
+        <div class="flex20perc flexbox">
+            <div class="fullheight" style="width: 6em; text-align: center; background-color: white;">
+                <img src="images/energie-sm.png" style="height: 100%; cursor: pointer;" (click)="homeClicked()">
             </div>
         </div>
-        <div class="flex50perc">
-            <div class="page-title">
-                <span>{{header.title}}</span>
+        <div class="flex60perc">
+            <div class="page-title flexbox flexmiddle flexcenter">
+                <div>
+                    <span style="font-size: 2em;">{{header.title}}</span>
+                </div>
             </div>
-            <div class="page-subtitle">
-                <span>{{header.subtitle}}</span>
-                @if (header.datum != '') {
-                    <span style="font-weight: normal; padding-left: 1em;">({{header.datum}})</span>
-                }
+            <div class="page-subtitle flexbox flexstart flexcenter">
+                <div style="font-size: 1.5em;">
+                    <span>{{header.subtitle}}</span>
+                    @if (header.datum != '') {
+                        <span style="font-weight: normal; padding-left: 1em;">({{header.datum}})</span>
+                    }    
+                </div>
             </div>
         </div>
-        <div class="flex25perc flexbox flexright flexmiddle">
+        <div class="flex20perc flexbox flexright flexmiddle">
             <div style="color: #dbefdc; padding-right: 1em;">
                 @if (header.seizoen != '') {
                     <span style="font-size: 1.5em; cursor: pointer;" (click)="seizoenClicked()">{{header.seizoen}}</span>

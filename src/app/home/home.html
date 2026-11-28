@@ -1,1 +1,78 @@
-<p>home works!</p>
+<div class="fullheight flexbox flexcolumn">
+    <div class="flex10perc"></div>
+    <div class="flex40perc flexbox flexcenter flexmiddle">
+        <div class="flexbox flexmiddle" style="height: 8em;">
+            <div style="width: 10em;">
+                <img src="images/energie-sm.png" style="height: 100%;">
+            </div>
+            <div style="font-size: 3.5em; font-weight: bold;">
+                <span>{{header.title}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="flexgrow1">
+        @if (ready) {
+            <div class="flexbox flexcenter">
+                <div>
+                    @if (seizoenen.length) {
+                        <div class="flexbox flexmiddle">
+                            <div style="font-size: 2em; width: 13em;">
+                                <app-button [button]="btnSel" (btnClicked)="selectClicked()"></app-button>
+                            </div>
+                            <div style="width: 8.5em; padding-left: .5em;">
+                                @if (selectForm) {
+                                    <form [formGroup]="selectForm">
+                                        <select id="selSeiz" style="font-size: 2em; width: 100%; font-weight: bold;" 
+                                                formControlName="selSeiz">
+                                            @for (seizoen of seizoenen; track $index) {
+                                                <option [value]="seizoen">{{seizoen}}&nbsp;</option>
+                                            }
+                                        </select>
+                                    </form>
+                                }
+                            </div>
+                        </div>    
+                    }
+                    @if (nieuwForm) {
+                        <div class="flexbox flexmiddle">
+                            <div style="font-size: 2em; width: 13em;">
+                                <app-button [button]="btnNew" [disabled]="!nieuwForm.valid" (btnClicked)="nieuwClicked()"></app-button>
+                            </div>
+                            <div style="width: 8.5em; padding-left: .5em;">
+                                <form [formGroup]="nieuwForm">
+                                    <input type="number" id="newSeiz" style="font-size: 2em; width: 100%; font-weight: bold;" 
+                                            formControlName="newSeiz" autocomplete="off"
+                                            [ngClass]="{
+                                                'invalid': nieuwForm.controls['newSeiz'].dirty && nieuwForm.controls['newSeiz'].invalid, 
+                                                'valid': nieuwForm.controls['newSeiz'].valid && nieuwForm.controls['newSeiz'].dirty
+                                            }">
+                                </form>
+                            </div>
+                        </div>    
+                    }
+                    <hr>
+                    <div class="flexbox flexmiddle">
+                        <div style="font-size: 2em; width: 13em;">
+                            <app-button [button]="btnVoor" (btnClicked)="voorschottenClicked()"></app-button>
+                        </div>
+                        <div style="width: 8.5em; padding-left: .5em;">
+                            
+                        </div>
+                    </div>    
+
+                </div>
+            </div>
+        }
+    </div>
+    <div class="flex10perc"></div>
+</div>
+@if (nieuwDialog.open) {
+    <div class="overlay flexbox flexcenter flexmiddle">
+        <div style="opacity: 1;">
+            <div class="dialog" style="font-size: 1.25em;">
+                <app-nieuw-seizoen-dialog style="font-size: 1.5em;" [dialog]="nieuwDialog" [maanden]="dater.getMaanden()"
+                            (reply)="nieuwSeizoenReplied($event)"></app-nieuw-seizoen-dialog>
+            </div>
+        </div>
+    </div>
+}

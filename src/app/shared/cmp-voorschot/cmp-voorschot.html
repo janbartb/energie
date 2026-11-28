@@ -1,0 +1,10 @@
+@if (layout == 'row') {
+    <div class="flexbox flexmiddle">
+        <div style="width: 4.5em;">Vanaf</div>
+        <div style="width: 7em;">{{voorschot.id.maand.lang}}</div>
+        <div style="width: 4.5em;">{{voorschot.id.jaar}}</div>
+        <div style="width: 4.25em;">
+            <app-cmp-bedrag [bedrag]="voorschot.bedrag"></app-cmp-bedrag>
+        </div>
+    </div>
+}

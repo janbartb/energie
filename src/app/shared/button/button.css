@@ -1,0 +1,41 @@
+.button-container {
+    height: 2.5em;
+    padding: .125em;
+}
+
+.button {
+    padding: .125em;
+    background-color: #265728;
+    color: #dbefdc;
+    border-radius: .25em;
+    cursor: pointer;
+    transform: scale(1);
+}
+.button.disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+.button-text {
+    border: 2px solid #265728;
+    border-radius: .25em;
+    padding: 0 1.5em;
+}
+.button-text.default {
+    border-color: #dbefdc;
+}
+.button.disabled .button-text {
+    border-color: gray;
+}
+.button:not(.disabled):hover {
+    background-color: #102511;
+    color: #f4faf4;
+}
+.button:not(.disabled):hover .button-text {
+    border-color: #102511;
+}
+.button:not(.disabled):hover .button-text.default {
+    border-color: #f4faf4;
+}
+.button:not(.disabled).clicked {
+    transform: scale(.95);
+}

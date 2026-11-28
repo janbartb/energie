@@ -1,0 +1,30 @@
+.indicator {
+    color: #dbefdc;
+}
+.hdr-categorie {
+    text-align: center;
+    background-color: #265728;
+    color: #dbefdc;
+}
+.hdr-subcat {
+    background-color: #1e461f;
+}
+.categorie {
+    background-color: #b7dfb8;
+}
+.variabel {
+    background-color: #93cf95;
+}
+.bdr {
+    border-right: 1px solid #1e461f;
+}
+.bdb {
+    border-bottom: 1px solid #b7dfb8;
+}
+.tac {
+    text-align: center;
+}
+.tar {
+    text-align: right;
+    padding-right: .25em;
+}

@@ -1,0 +1,80 @@
+<div class="fullheight flexbox flexstretch">
+    <div class="flex50perc container">
+        <div class="fullheight sectie flexbox flexcolumn">
+            <div class="sectie-title flexbox flexcenter flexmiddle">
+                <div>
+                    <span style="font-size: 1.25em;">Voorschotten lijst</span>
+                </div>
+            </div>
+            <div class="flexgrow1 scroll-container no-header">
+                <div class="flexbox flexcenter scroll-sectie">
+                    <div>
+                        @for (vs of voorschotten; track $index) {
+                            <div style="font-size: 1.5em;">
+                                <app-cmp-voorschot [voorschot]="vs"></app-cmp-voorschot>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flexgrow1 container">
+        <div class="fullheight sectie flexbox flexcolumn">
+            <div class="sectie-title flexbox flexcenter flexmiddle">
+                <div>
+                    <span style="font-size: 1.25em;">Voorschot toevoegen</span>
+                </div>
+            </div>
+            <div class="flexgrow1 flexbox flexcenter flexmiddle">
+                <div style="font-size: 1.5em;">
+                    @if (vsForm) {
+                        <form [formGroup]="vsForm">
+                            <div class="flexbox flexmiddle">
+                                <div class="label" style="width: 4.5em;"><b>Vanaf</b></div>
+                                <div style="width: 7em;">
+                                    <select id="maand" style="width: 6.5em;" formControlName="mndNr">
+                                        @for (maand of maanden; track $index) {
+                                            <option [ngValue]="maand.nr">{{maand.lang}}</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div style="width: 4.5em;">
+                                    <select id="jaar" style="width: 4em;" formControlName="jaar">
+                                        @for (jr of jaren; track $index) {
+                                            <option [ngValue]="jr">{{jr}}</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flexbox flexmiddle" style="padding-top: .5em;">
+                                <div class="label" style="width: 4.5em;"><b>Bedrag</b></div>
+                                <div style="width: 5em;">
+                                    <input type="number" id="bedrag" style="width: 4.5em;" formControlName="bedrag" autocomplete="off"
+                                                [ngClass]="{
+                                                    'invalid': vsForm.get('bedrag')?.invalid && vsForm.get('bedrag')?.dirty, 
+                                                    'valid': vsForm.get('bedrag')?.valid && vsForm.get('bedrag')?.dirty
+                                                }">
+                                </div>
+                            </div>
+                            <div class="flexbox flexmiddle" style="min-height: 1.25em;">
+                                <div style="width: 4.5em;"></div>
+                                <div style="font-size: 1rem; color: darkred;">
+                                    @if (vsForm.hasError('noDuplicates')) {
+                                        <span><b>&nbsp;Voorschot bestaat al</b></span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="flexbox">
+                                <div style="width: 4.5em;"></div>
+                                <div style="font-size: 1.25rem;">
+                                    <app-button [button]="btnSave" [disabled]="!vsForm.valid" (btnClicked)="opslaanClicked()"></app-button>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

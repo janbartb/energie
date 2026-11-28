@@ -3,6 +3,7 @@ import { Dao } from '../services/dao';
 import { Router } from '@angular/router';
 import { Alerts } from '../services/alerts';
 import { Headers } from '../services/headers';
+import { DateHelper } from '../services/date-helper';
 
 @Component({
     selector: 'app-base',
@@ -15,6 +16,7 @@ export class Base {
     router = inject(Router);
     header = inject(Headers);
     alert = inject(Alerts);
+    dater = inject(DateHelper);
     dialogVisible: boolean = false;
     dialogTitle: string = '';
 
@@ -23,11 +25,6 @@ export class Base {
     }
 
     ngOnInit(): void {
-        const urls = sessionStorage.getItem('urls');
-        if (!urls) {
-            this.router.navigate(['home']);
-            return;
-        }
         const seiz = sessionStorage.getItem('seizoen');
         this.header.seizoen = seiz ? seiz : '';
     }

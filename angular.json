@@ -27,9 +27,13 @@
             "styles": [
               "src/styles.css",
               "src/flex.css",
+              "src/layout.css",
               "src/fontawesome/css/all.css"
+            ],
+            "polyfills": [
+                "zone.js"
             ]
-          },
+},
           "configurations": {
             "production": {
               "budgets": [

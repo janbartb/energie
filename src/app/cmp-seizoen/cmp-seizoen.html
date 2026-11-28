@@ -1,0 +1,188 @@
+<div class="fullheight flexbox flexcolum" style="overflow: hidden;">
+    <div class="flexgrow1 container">
+        <div class="fullheight sectie flexbox flexcolumn" style="overflow: hidden;">
+            <div class="sectie-title flexbox flexcenter flexmiddle">
+                <div>
+                    <span style="font-size: 1.25em;">Overzicht verbruik - kosten</span>
+                </div>
+            </div>
+            <div style="height: .5em; min-height: .5em;"></div>
+            <div class="lijst-header with-scroll flexbox flexcenter" style="font-size: 1.25em; line-height: 2em;">
+                <div style="width: 20.25em;"></div>
+                <div class="hdr-categorie bdb" style="width: 26em;">Stroom</div>
+                <div style="width: 1em;"></div>
+                <div class="hdr-categorie bdb" style="width: 26em;">Gas</div>
+                <div style="width: 2em;"></div>
+                <div class="num" style="width: 6em;"></div>
+            </div>
+            <div class="lijst-header with-scroll flexbox flexcenter" style="font-size: 1.25em; line-height: 1.75em;">
+                <div style="width: 20.25em;"></div>
+                <div class="hdr-categorie bdb flexbox">
+                    <div class="tac" style="width: 10em;">vast</div>
+                    <div class="hdr-subcat tac" style="width: 10em;">variabel</div>
+                    <div class="tar" style="width: 6em; padding-right: .25em;">totaal</div>
+                </div>
+                <div style="width: 1em;"></div>
+                <div class="hdr-categorie bdb flexbox">
+                    <div class="tac" style="width: 10em;">vast</div>
+                    <div class="hdr-subcat tac" style="width: 10em;">variabel</div>
+                    <div class="tar" style="width: 6em; padding-right: .25em;">totaal</div>
+                </div>
+                <div style="width: 2em;"></div>
+                <div class="num" style="width: 6em;"></div>
+            </div>
+            <div class="lijst-header with-scroll flexbox flexcenter" style="font-size: 1.25em; line-height: 1.5em;">
+                <div style="width: 20.25em;"></div>
+                <div class="hdr-categorie flexbox">
+                    <div class="tac flexbox" style="width: 10em;">
+                        <div class="tar" style="width: 4em; border-right: 1px solid #2e6830;">
+                            <span style="font-size: .8em;">dagen</span>
+                        </div>
+                        <div class="tar" style="width: 6em;">
+                            <span style="font-size: .8em;">kosten</span>
+                        </div>
+                    </div>
+                    <div class="hdr-subcat tac flexbox" style="width: 10em;">
+                        <div class="tar" style="width: 4em; border-right: 1px solid #2e6830;">
+                            <span style="font-size: .8em;">kWh</span>
+                        </div>
+                        <div class="tar" style="width: 6em;">
+                            <span style="font-size: .8em;">kosten</span>
+                        </div>
+                    </div>
+                    <div class="tar" style="width: 6em;"></div>
+                </div>
+                <div style="width: 1em;"></div>
+                <div class="hdr-categorie flexbox">
+                    <div class="tac flexbox" style="width: 10em;">
+                        <div class="tar" style="width: 4em; border-right: 1px solid #2e6830;">
+                            <span style="font-size: .8em;">dagen</span>
+                        </div>
+                        <div class="tar" style="width: 6em;">
+                            <span style="font-size: .8em;">kosten</span>
+                        </div>
+                    </div>
+                    <div class="hdr-subcat tac flexbox" style="width: 10em;">
+                        <div class="tar" style="width: 4em; border-right: 1px solid #2e6830;">
+                            <span style="font-size: .8em;">m³</span>
+                        </div>
+                        <div class="tar" style="width: 6em;">
+                            <span style="font-size: .8em;">kosten</span>
+                        </div>
+                    </div>
+                    <div class="tar" style="width: 6em;"></div>
+                </div>
+                <div style="width: 2em;"></div>
+                <div class="num" style="width: 6em;"><b>Totaal</b></div>
+            </div>
+            <div class="flexgrow1 scroll-container">
+                <div class="fullheight flexbox flexcenter scroll-sectie">
+                    <div style="font-size: 1.25em;">
+                        @for (mnd of seizoen.maanden; track $index) {
+                            <div class="lijst-row hoverable clickable flexbox flexmiddle" style="line-height: 2em;"
+                                            (click)="maandClicked($index)">
+                                <div class="indicator" style="width: 1.75em;">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div style="width: 3.5em;">{{mnd.id.jaar}}</div>
+                                <div style="width: 7em;">{{mnd.id.maand.lang}}</div>
+                                <div style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="mnd.voorschot"></app-cmp-bedrag>
+                                </div>
+                                <div style="width: 2em;"></div>
+                                <div class="stroom categorie flexbox flexmiddle">
+                                    <div class="num bdr" style="width: 4em;">{{mnd.stroom.vast.verbruik}}</div>
+                                    <div style="width: 6em;">
+                                        <app-cmp-bedrag [bedrag]="mnd.stroom.vast.kosten"></app-cmp-bedrag>
+                                    </div>
+                                    <div class="num bdr variabel" style="width: 4em;">{{mnd.stroom.vari.verbruik}}</div>
+                                    <div class="variabel" style="width: 6em;">
+                                        <app-cmp-bedrag [bedrag]="mnd.stroom.vari.kosten"></app-cmp-bedrag>
+                                    </div>
+                                    <div style="width: 6em;">
+                                        <app-cmp-bedrag [bedrag]="mnd.stroom.totKost"></app-cmp-bedrag>
+                                    </div>    
+                                </div>
+                                <div style="width: 1em;"></div>
+                                <div class="gas categorie flexbox flexmiddle">
+                                    <div class="num bdr" style="width: 4em;">{{mnd.gas.vast.verbruik}}</div>
+                                    <div style="width: 6em;">
+                                        <app-cmp-bedrag [bedrag]="mnd.gas.vast.kosten"></app-cmp-bedrag>
+                                    </div>
+                                    <div class="num bdr variabel" style="width: 4em;">{{mnd.gas.vari.verbruik}}</div>
+                                    <div class="variabel" style="width: 6em;">
+                                        <app-cmp-bedrag [bedrag]="mnd.gas.vari.kosten"></app-cmp-bedrag>
+                                    </div>
+                                    <div style="width: 6em;">
+                                        <app-cmp-bedrag [bedrag]="mnd.gas.totKost"></app-cmp-bedrag>
+                                    </div>    
+                                </div>
+                                <div style="width: 2em;"></div>
+                                <div style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="mnd.totKost"></app-cmp-bedrag>
+                                </div>
+                            </div>
+                        }
+                        <div style="height: .5em; min-height: .5em;"></div>
+                        <div class="lijst-row flexbox flexmiddle" style="line-height: 2em;">
+                            <div style="width: 1.75em;"></div>
+                            <div style="width: 10.5em;"><b>Seizoen totaal</b></div>
+                            <div style="width: 6em;">
+                                <app-cmp-bedrag [bedrag]="seizoen.totaal.voorschot"></app-cmp-bedrag>
+                            </div>
+                            <div style="width: 2em;"></div>
+                            <div class="stroom categorie flexbox flexmiddle">
+                                <div class="num bdr" style="width: 4em;">{{seizoen.totaal.stroom.vast.verbruik}}</div>
+                                <div style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="seizoen.totaal.stroom.vast.kosten"></app-cmp-bedrag>
+                                </div>
+                                <div class="num bdr variabel" style="width: 4em;">{{seizoen.totaal.stroom.vari.verbruik}}</div>
+                                <div class="variabel" style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="seizoen.totaal.stroom.vari.kosten"></app-cmp-bedrag>
+                                </div>
+                                <div style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="seizoen.totaal.stroom.totKost"></app-cmp-bedrag>
+                                </div>    
+                            </div>
+                            <div style="width: 1em;"></div>
+                            <div class="gas categorie flexbox flexmiddle">
+                                <div class="num bdr" style="width: 4em;">{{seizoen.totaal.gas.vast.verbruik}}</div>
+                                <div style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="seizoen.totaal.gas.vast.kosten"></app-cmp-bedrag>
+                                </div>
+                                <div class="num bdr variabel" style="width: 4em;">{{seizoen.totaal.gas.vari.verbruik}}</div>
+                                <div class="variabel" style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="seizoen.totaal.gas.vari.kosten"></app-cmp-bedrag>
+                                </div>
+                                <div style="width: 6em;">
+                                    <app-cmp-bedrag [bedrag]="seizoen.totaal.gas.totKost"></app-cmp-bedrag>
+                                </div>    
+                            </div>
+                            <div style="width: 2em;"></div>
+                            <div style="width: 6em;">
+                                <app-cmp-bedrag [bedrag]="seizoen.totaal.totKost"></app-cmp-bedrag>
+                            </div>
+                        </div>
+                        <div class="lijst-row flexbox flexmiddle" style="line-height: 2em;">
+                            <div style="width: 1.75em;"></div>
+                            <div style="width: 10.5em; text-align: right;">Rest</div>
+                            <div style="width: 6em;">
+                                <app-cmp-bedrag [bedrag]="seizoen.restant"></app-cmp-bedrag>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@if (maandDialog.open) {
+    <div class="overlay flexbox flexcenter flexmiddle">
+        <div style="opacity: 1;">
+            <div class="dialog" style="font-size: 1.5em;">
+                <app-seizoen-maand-dialog [dialog]="maandDialog"
+                            (reply)="maandDialogReplied($event)"></app-seizoen-maand-dialog>
+            </div>
+        </div>
+    </div>
+}

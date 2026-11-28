@@ -1,0 +1,9 @@
+<div class="flexbox flexbetween" style="padding: 0 .25em 0 .75em;">
+    <div>{{bedrag.currency}}</div>
+    @if (heel) {
+        <div>{{bedrag.waarde}}</div>
+    }
+    @else {
+        <div>{{bedrag.waarde | number:'1.2-2':'nl-NL'}}</div>
+    }
+</div>
